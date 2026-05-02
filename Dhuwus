@@ -1,0 +1,54 @@
+repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+
+local CorrectKey = "Xyz309ioHTspsoqJ"
+
+if getgenv().Key ~= CorrectKey then
+    return
+end
+
+-- ===== UI CHỌN =====
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0,250,0,160)
+Frame.Position = UDim2.new(0.5,-125,0.5,-80)
+Frame.BackgroundColor3 = Color3.fromRGB(0,120,255) -- blue nền
+
+local Title = Instance.new("TextLabel")
+Title.Parent = Frame
+Title.Size = UDim2.new(1,0,0,40)
+Title.Text = "Chọn Ui"
+Title.BackgroundColor3 = Color3.fromRGB(0,90,200)
+Title.TextColor3 = Color3.new(1,1,1)
+Title.TextScaled = true
+
+-- ===== BANANA =====
+
+local BananaBtn = Instance.new("TextButton")
+BananaBtn.Parent = Frame
+BananaBtn.Size = UDim2.new(0.8,0,0,40)
+BananaBtn.Position = UDim2.new(0.1,0,0.35,0)
+BananaBtn.Text = "Ui Banana"
+BananaBtn.BackgroundColor3 = Color3.fromRGB(255, 200, 0) -- vàng
+
+-- ===== REDZ =====
+
+local RedzBtn = Instance.new("TextButton")
+RedzBtn.Parent = Frame
+RedzBtn.Size = UDim2.new(0.8,0,0,40)
+RedzBtn.Position = UDim2.new(0.1,0,0.65,0)
+RedzBtn.Text = "Ui Redz"
+RedzBtn.BackgroundColor3 = Color3.fromRGB(255, 0, 0) -- đỏ
+
+-- ===== LOAD SCRIPT =====
+
+BananaBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/obiiyeuemmm/GopSoure/refs/heads/main/GopSource"))()
+end)
+
+RedzBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/obiiyeuemmm/GopSoure/refs/heads/main/Redz"))()
+end)
